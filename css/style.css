@@ -1,0 +1,211 @@
+:root {
+    --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    --font-size: clamp(14px, 5vw, 20px);
+    --dark-color: rgba(24, 26, 34, 0.7);
+    --light-color: #edf2f4ff;
+    --background-color: #471ca8;
+    --secondary-color: rgba(55, 41, 58, 0.7);
+    --antiflash-white: #edf2f4ff;
+    --important-color: #ef233cff;
+    --fire-engine-red: #d90429ff;
+    --bento-cols: 5;
+    --bento-rows: 3;
+    --bento-border-radius: 1rem;
+    --bento-gap: 1rem;
+}
+
+/* Estilos Base del Body y Contenido Principal */
+body {
+    background-color: var(--background-color);
+    color: var(--light-color);
+    margin: 0;
+}
+
+main {
+    width: 90%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-block-start: 2rem;
+}
+
+/* Configuración de la Rejilla Bento */
+.bento {
+    display: grid;
+    grid-template-columns: repeat(var(--bento-cols), 1fr);
+    grid-template-rows: repeat(var(--bento-rows), 1fr);
+    width: 100%;
+    aspect-ratio: var(--bento-cols) / var(--bento-rows);
+}
+
+/* Estilo de los Artículos dentro de la Rejilla Bento (elementos directos de .bento) */
+.bento > * {
+    overflow: hidden;
+    position: relative;
+    margin: calc(var(--bento-gap) / 2);
+    border-radius: var(--bento-border-radius);
+    /* Propiedades de diseño interior de los articulos */
+    display: flex;
+    flex-direction: column-reverse;
+    /* Habilitar Container Queries */
+    container-type: size;
+    container-name: bento-item;
+    /* Microanimaciones */
+    transition: transform 0.3s ease-out, filter 0.3s ease-out;
+}
+
+/* Efecto Hover para los Artículos Bento */
+.bento > *:hover {
+    transform: translate(-0.5rem, -0.5rem);
+    box-shadow: 0.5rem 0.5rem 0 #d1105a;
+    transition: all 0.5s ease;
+    /* transform: translateY(-0.5rem);
+    filter: drop-shadow(0 0.5rem 0.1rem #0009); */
+}
+
+/* Layout Específico para .layout-1 (Escritorio) */
+.bento.layout-1 > :nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+}
+
+.bento.layout-1 > :nth-child(2) {
+    grid-row: span 2;
+    background-color: var(--secondary-color);
+    color: var(--light-color);
+}
+
+.bento.layout-1 > :nth-child(3),
+.bento.layout-1 > :nth-child(4),
+.bento.layout-1 > :nth-child(8) {
+    grid-column: span 2;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+}
+
+.bento.layout-1 > :nth-child(n + 9) {
+    display: none;
+}
+
+/* Estilos de los elementos internos de .layout-1 (header, figure, img) */
+.bento.layout-1 h1,
+.bento.layout-1 h2,
+.bento.layout-1 h3,
+.bento.layout-1 p {
+    margin: 0;
+}
+
+.bento.layout-1 > * figure {
+    position: absolute;
+    inset: 0; /* Esto hace que ocupe todo el espacio de la caja (artícle) */
+    margin: 0;
+    padding: 0;
+}
+
+.bento.layout-1 > * figure img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+    justify-items: center;
+    transition: transform 1s; /* Trasición para la imagen */
+}
+
+/* Efecto Hover para la Imagen dentro de los Artículos */
+.bento.layout-1 > *:hover figure img {
+    transform: scale(1.50) translateY(15%);
+}
+
+/* Estilos del Header dentro de los Artículos (consolidado) */
+.bento.layout-1 > * header {
+    position: absolute; /* Posición final efectiva */
+    z-index: 1;
+    background-color: inherit;
+    bottom: 0;
+    inset-inline: 0;
+    border-radius: 0;
+    font-size: 70%;
+    padding: 0.5rem;
+}
+
+/* Media Query para dispositivos móviles (Vertical) */
+@media screen and (aspect-ratio < 1) {
+    .bento {
+        --bento-cols: 3;
+        --bento-rows: 5;
+    }
+
+    .bento.layout-1 {
+        --bento-cols: 3;
+        --bento-rows: 5;
+    }
+
+    .bento.layout-1 > :nth-child(n) {
+        /* Resetear spans para redefinir el layout móvil */
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .bento.layout-1 > :nth-child(1),
+    .bento.layout-1 > :nth-child(8) {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .bento.layout-1 > :nth-child(5) {
+        grid-column: span 2;
+    }
+
+    .bento.layout-1 > :nth-child(7) {
+        grid-column: 1;
+        grid-row: 5;
+    }
+}
+
+/* Conmtainer Queris para la adaptación interna de los artículos */
+@container bento-item (width < 200px) and (height < 200px) {
+    .bento.layout-1 > * header {
+        font-size: 0.7rem;
+    }
+
+    .bento.layout-1 > * header p {
+        display: none;
+    }
+}
+
+@container bento-item (aspect-ratio > 1) {
+    .bento.layout-1 > * header {
+        top: 0;
+        right: 60%;
+    }
+
+    .bento.layout-1 > * figure {
+        inset: 0 0 0 0;
+    }
+}
+
+@container bento-item (aspect-ratio = 1) and (width > 200px) {
+    .bento.layout-1 > * header {
+        font-size: 120%;
+        background-color: #0007;
+        color: var(--light-color);
+        backdrop-filter: blur(4px);
+    }
+}
+
+/* Media Query para la accesibilidad (prefiere movimiento reducido) */
+@media (prefers-reduced-motion: reduce) {
+    .bento > *,
+    .bento.layout-1 > * header,
+    .bento.layout-1 > * figure img {
+        transition: none;
+    }
+
+    .bento > *:hover {
+        transform: none;
+    }
+
+    .bento.layout-1 > *:hover figure img {
+        transform: none;
+    }
+}
